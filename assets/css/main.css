@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #FAFBFC;
+  --bg-muted: #F3F4F6;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --text: #1F2937;
+  --text-muted: #6B7280;
+  --text-subtle: #9CA3AF;
+  --primary-50: #ECFDF5;
+  --danger-50: #FEF2F2;
+  --info-50: #EFF6FF;
+  --secondary-50: #FAF5FF;
+  --accent-50: #FFF7ED;
+}
+
+[data-theme="dark"] {
+  --bg: #0B1220;
+  --bg-alt: #0F172A;
+  --bg-muted: #111827;
+  --surface: #131C2E;
+  --border: #1F2A40;
+  --border-strong: #2A3A56;
+  --text: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --text-subtle: #6B7280;
+  --primary-50: rgba(16,185,129,0.08);
+  --danger-50: rgba(239,68,68,0.08);
+  --info-50: rgba(59,130,246,0.10);
+  --secondary-50: rgba(168,85,247,0.10);
+  --accent-50: rgba(249,115,22,0.10);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s ease, color .3s ease;
+  font-feature-settings: "cv02","cv03","cv04","cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 80%);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] font-semibold text-[14.5px] transition;
+}
+.btn-primary {
+  @apply text-white;
+  background: #10B981;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.25) inset, 0 6px 14px -4px rgba(16,185,129,0.45);
+}
+.btn-primary:hover { background: #059669; }
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { background: var(--bg-muted); }
+.btn-lg { @apply px-6 py-3.5 text-[15.5px]; }
+
+.chip {
+  @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #EF4444;
+  animation: pulseDot 1.8s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+  100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
+
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.card-surface { background: var(--surface); border: 1px solid var(--border); }
+
+.eyebrow {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #10B981;
+  font-weight: 600;
+}
