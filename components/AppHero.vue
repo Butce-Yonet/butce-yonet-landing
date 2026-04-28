@@ -26,7 +26,6 @@ const { public: { dashboardUrl } } = useRuntimeConfig();
           </p>
           <div class="flex flex-wrap gap-3 mt-8">
             <a :href="dashboardUrl" class="btn btn-primary btn-lg">{{ t.hero.cta_primary }} <AppIcon name="arrow" :size="16" /></a>
-            <a href="#preview" class="btn btn-ghost btn-lg">{{ t.hero.cta_secondary }}</a>
           </div>
         </div>
 

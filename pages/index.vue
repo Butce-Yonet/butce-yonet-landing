@@ -1,6 +1,7 @@
 <script setup>
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl;
+const ogImage = `${siteUrl}/og-image.png`;
 
 const { data: stats } = await useFetch("/api/stats", {
   default: () => ({
@@ -17,36 +18,89 @@ const { data: stats } = await useFetch("/api/stats", {
 });
 
 useSeoMeta({
-  title: "Bütçe Yönet — Finansal netlik, tek ekranda",
+  title: "Ücretsiz Gelir Gider Takip Uygulaması | Bütçe Yönet",
   description:
-    "Gelir ve giderlerinizi dönemlik ve kategori bazında yönetin. Profesyonel raporlarla finansal kontrolünüzü Bütçe Yönet ile sağlayın.",
-  keywords: "bütçe yönetimi, gelir gider takip, kişisel finans, çoklu defter, muhasebe",
-  ogTitle: "Bütçe Yönet — Finansal netlik, tek ekranda",
-  ogDescription: "Gelir-gider takibi, çoklu defter ve profesyonel raporlama.",
+    "Gelir gider takibini çoklu defter ve kategori bazlı raporlarla kolaylaştırın. Kişisel ve işletme bütçenizi tek ekranda yönetin. Ücretsiz, KVKK uyumlu.",
+  ogTitle: "Ücretsiz Gelir Gider Takip Uygulaması | Bütçe Yönet",
+  ogDescription: "Çoklu defter, kategori analizi ve profesyonel raporlama. Ücretsiz başlayın.",
   ogType: "website",
   ogUrl: siteUrl,
   ogSiteName: "Bütçe Yönet",
+  ogImage,
+  ogImageWidth: "1200",
+  ogImageHeight: "630",
+  ogImageAlt: "Bütçe Yönet — Gelir gider takip uygulaması",
   twitterCard: "summary_large_image",
   twitterTitle: "Bütçe Yönet — Finansal netlik, tek ekranda",
-  twitterDescription: "Gelir-gider takibi, çoklu defter ve profesyonel raporlama.",
-  robots: "index, follow",
+  twitterDescription: "Çoklu defter, kategori analizi ve profesyonel raporlama. Ücretsiz başlayın.",
+  twitterImage: ogImage,
+  twitterSite: "@butceyonet",
+  robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
 });
 
 useHead({
-  link: [{ rel: "canonical", href: siteUrl }],
+  link: [
+    { rel: "canonical", href: siteUrl },
+    { rel: "alternate", hreflang: "tr", href: siteUrl },
+    { rel: "alternate", hreflang: "en", href: `${siteUrl}/en` },
+    { rel: "alternate", hreflang: "x-default", href: siteUrl },
+  ],
   script: [
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "Bütçe Yönet",
-        applicationCategory: "FinanceApplication",
-        operatingSystem: "Web",
-        url: siteUrl,
-        description: "Gelir ve giderlerinizi dönemlik ve kategori bazında yönetin.",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
-        author: { "@type": "Organization", name: "Bütçe Yönet", url: siteUrl },
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            url: siteUrl,
+            name: "Bütçe Yönet",
+            description: "Finansal netlik, herkes için.",
+            inLanguage: "tr-TR",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: { "@type": "EntryPoint", urlTemplate: `${siteUrl}/?s={search_term_string}` },
+              "query-input": "required name=search_term_string",
+            },
+          },
+          {
+            "@type": "Organization",
+            "@id": `${siteUrl}/#organization`,
+            name: "Bütçe Yönet",
+            url: siteUrl,
+            logo: {
+              "@type": "ImageObject",
+              url: `${siteUrl}/logo.png`,
+              width: 512,
+              height: 512,
+            },
+            sameAs: [],
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${siteUrl}/#app`,
+            name: "Bütçe Yönet",
+            applicationCategory: "FinanceApplication",
+            operatingSystem: "Web",
+            url: siteUrl,
+            description: "Gelir ve giderlerinizi çoklu defter, kategori bazlı raporlama ve dönemsel analizlerle yönetin.",
+            featureList: [
+              "Çoklu Defter Yönetimi",
+              "Kategori Bazlı Analiz",
+              "Dönemsel Karşılaştırma",
+              "PDF/Excel Raporları",
+              "KVKK Uyumlu",
+            ],
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "TRY",
+              availability: "https://schema.org/InStock",
+            },
+            publisher: { "@id": `${siteUrl}/#organization` },
+          },
+        ],
       }),
     },
   ],

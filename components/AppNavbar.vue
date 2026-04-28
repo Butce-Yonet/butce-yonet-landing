@@ -43,7 +43,6 @@ const { public: { dashboardUrl } } = useRuntimeConfig();
           <AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" :size="16" />
         </button>
 
-        <a :href="dashboardUrl" class="btn btn-ghost hidden md:inline-flex">{{ t.nav.login }}</a>
         <a :href="dashboardUrl" class="btn btn-primary">{{ t.nav.cta }} <AppIcon name="arrow" :size="14" /></a>
       </div>
     </div>

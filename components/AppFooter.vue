@@ -3,7 +3,6 @@ const { t } = useLang();
 
 const cols = computed(() => [
   { h: t.value.footer.product, l: t.value.footer.links_product },
-  { h: t.value.footer.company, l: t.value.footer.links_company },
   { h: t.value.footer.legal,   l: t.value.footer.links_legal },
 ]);
 </script>
@@ -11,7 +10,7 @@ const cols = computed(() => [
 <template>
   <footer class="pt-16 pb-8 border-t" :style="{ background: 'var(--bg-alt)', borderColor: 'var(--border)' }">
     <div class="max-w-[1240px] mx-auto px-6">
-      <div class="grid gap-10 grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] mb-10">
+      <div class="grid gap-10 grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] mb-10">
         <div>
           <a href="#" class="inline-flex items-center gap-2.5 font-display font-bold text-[17px] tracking-tight"
             :style="{ color: 'var(--text)' }">
@@ -34,9 +33,8 @@ const cols = computed(() => [
         </div>
       </div>
 
-      <div class="pt-6 border-t flex justify-between flex-wrap gap-2.5" :style="{ borderColor: 'var(--border)' }">
+      <div class="pt-6 border-t" :style="{ borderColor: 'var(--border)' }">
         <span class="text-[13px]" :style="{ color: 'var(--text-muted)' }">{{ t.footer.rights }}</span>
-        <span class="text-xs font-mono" :style="{ color: 'var(--text-subtle)' }">Built with Nuxt 3 · SSR optimized</span>
       </div>
     </div>
   </footer>
