@@ -20,6 +20,13 @@ export default defineEventHandler(async (event) => {
       volume:   d.totalVolume,
       income:   d.totalIncome,
       expense:  d.totalExpense,
+      subs:     d.totalSubscriptions,
+      newSubs:  d.newSubscriptionsThisMonth,
+      goals:    d.totalGoals,
+      newGoals: d.newGoalsThisMonth,
+      recurring:   d.totalRecurringTransactions,
+      goalSavings: d.totalGoalSavings,
+      avgGoalSavings: d.averageGoalSavings,
     };
   } catch {
     const fallback = await getFallbackStats();

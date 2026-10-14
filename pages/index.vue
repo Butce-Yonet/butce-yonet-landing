@@ -14,6 +14,13 @@ const { data: stats } = await useFetch("/api/stats", {
     volume:   9328373.66,
     income:   5529126.16,
     expense:  3799247.5,
+    subs:     16,
+    newSubs:  1,
+    goals:    1,
+    newGoals: 0,
+    recurring:   75,
+    goalSavings: 3000,
+    avgGoalSavings: 3000,
   }),
 });
 

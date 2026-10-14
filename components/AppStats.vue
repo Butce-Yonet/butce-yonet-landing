@@ -34,6 +34,10 @@ const items = computed(() => [
   { key: "volume",  label: t.value.stats.volume,  target: props.stats.volume,  color: "#F97316", tint: "var(--accent-50)",    sub: t.value.stats.live_api, currency: true },
   { key: "income",  label: t.value.stats.income,  target: props.stats.income,  color: "#10B981", tint: "var(--primary-50)",   sub: t.value.stats.all_time, currency: true },
   { key: "expense", label: t.value.stats.expense, target: props.stats.expense, color: "#EF4444", tint: "var(--danger-50)",    sub: t.value.stats.all_time, currency: true },
+  { key: "subs",      label: t.value.stats.subs,      target: props.stats.subs,      color: "#3B82F6", tint: "var(--info-50)",      sub: fmtNew(props.stats.newSubs,  t.value.stats.this_month) },
+  { key: "goals",     label: t.value.stats.goals,     target: props.stats.goals,     color: "#A855F7", tint: "var(--secondary-50)", sub: fmtNew(props.stats.newGoals, t.value.stats.this_month) },
+  { key: "recurring", label: t.value.stats.recurring, target: props.stats.recurring, color: "#F97316", tint: "var(--accent-50)",    sub: t.value.stats.all_time },
+  { key: "goalSavings", label: t.value.stats.goal_savings, target: props.stats.goalSavings, color: "#10B981", tint: "var(--primary-50)", sub: `${t.value.stats.avg} ₺${(props.stats.avgGoalSavings ?? 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`, currency: true },
 ]);
 </script>
 
