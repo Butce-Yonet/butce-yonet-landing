@@ -45,14 +45,12 @@ const display = computed(() => {
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-2xl p-6 card-surface transition hover:-translate-y-0.5 hover:shadow-soft">
-    <div class="absolute top-0 right-0 w-20 h-20"
-      :style="{ background: `radial-gradient(circle at top right, ${item.tint}, transparent 70%)` }" />
-    <div class="text-[12.5px] uppercase tracking-[0.1em] font-mono font-semibold" :style="{ color: 'var(--text-muted)' }">
+  <div class="card card-hover p-6">
+    <div class="flex items-center gap-2 text-[13px] font-medium muted">
+      <span class="w-2 h-2 rounded-full" :style="{ background: item.color }" />
       {{ item.label }}
     </div>
-    <div class="font-display font-bold text-[40px] leading-none tracking-[-0.025em] mt-2.5 num"
-      :style="{ color: item.color }">{{ display }}</div>
-    <div class="mt-2 text-[13px]" :style="{ color: 'var(--text-muted)' }">{{ item.sub }}</div>
+    <div class="font-bold text-[34px] leading-none tracking-[-0.03em] mt-3 num" :style="{ color: 'var(--text)' }">{{ display }}</div>
+    <div class="mt-2.5 text-[13px] subtle">{{ item.sub }}</div>
   </div>
 </template>

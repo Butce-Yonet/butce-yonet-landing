@@ -27,36 +27,38 @@ const fmtNew = (n, period) => {
   return `${sign}${n.toLocaleString("tr-TR")} ${period}`;
 };
 
-const items = computed(() => [
-  { key: "books",   label: t.value.stats.books,   target: props.stats.books,   color: "#10B981", tint: "var(--primary-50)",   sub: fmtNew(props.stats.newBooks, t.value.stats.this_month) },
-  { key: "users",   label: t.value.stats.users,   target: props.stats.users,   color: "#3B82F6", tint: "var(--info-50)",      sub: fmtNew(props.stats.newUsers, t.value.stats.this_month) },
-  { key: "tx",      label: t.value.stats.tx,      target: props.stats.tx,      color: "#A855F7", tint: "var(--secondary-50)", sub: fmtNew(props.stats.newTx,    t.value.stats.last_month) },
-  { key: "volume",  label: t.value.stats.volume,  target: props.stats.volume,  color: "#F97316", tint: "var(--accent-50)",    sub: t.value.stats.live_api, currency: true },
-  { key: "income",  label: t.value.stats.income,  target: props.stats.income,  color: "#10B981", tint: "var(--primary-50)",   sub: t.value.stats.all_time, currency: true },
-  { key: "expense", label: t.value.stats.expense, target: props.stats.expense, color: "#EF4444", tint: "var(--danger-50)",    sub: t.value.stats.all_time, currency: true },
-  { key: "subs",      label: t.value.stats.subs,      target: props.stats.subs,      color: "#3B82F6", tint: "var(--info-50)",      sub: fmtNew(props.stats.newSubs,  t.value.stats.this_month) },
-  { key: "goals",     label: t.value.stats.goals,     target: props.stats.goals,     color: "#A855F7", tint: "var(--secondary-50)", sub: fmtNew(props.stats.newGoals, t.value.stats.this_month) },
-  { key: "recurring", label: t.value.stats.recurring, target: props.stats.recurring, color: "#F97316", tint: "var(--accent-50)",    sub: t.value.stats.all_time },
-  { key: "goalSavings", label: t.value.stats.goal_savings, target: props.stats.goalSavings, color: "#10B981", tint: "var(--primary-50)", sub: `${t.value.stats.avg} ₺${(props.stats.avgGoalSavings ?? 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`, currency: true },
-]);
+const items = computed(() => {
+  const s = t.value.stats;
+  const d = props.stats;
+  return [
+    { key: "users", label: s.users, target: d.users, color: "var(--info)", sub: fmtNew(d.newUsers, s.this_month) },
+    { key: "tx", label: s.tx, target: d.tx, color: "var(--primary)", sub: fmtNew(d.newTx, s.last_month) },
+    { key: "volume", label: s.volume, target: d.volume, color: "var(--text)", sub: s.live_api, currency: true },
+    { key: "income", label: s.income, target: d.income, color: "var(--income)", sub: s.all_time, currency: true },
+    { key: "expense", label: s.expense, target: d.expense, color: "var(--expense)", sub: s.all_time, currency: true },
+    { key: "subs", label: s.subs, target: d.subs, color: "var(--warning)", sub: fmtNew(d.newSubs, s.this_month) },
+    { key: "goals", label: s.goals, target: d.goals, color: "var(--saving)", sub: fmtNew(d.newGoals, s.this_month) },
+    { key: "recurring", label: s.recurring, target: d.recurring, color: "var(--info)", sub: s.all_time },
+    {
+      key: "goalSavings", label: s.goal_savings, target: d.goalSavings, color: "var(--saving)", currency: true,
+      sub: `${s.avg} ₺${(d.avgGoalSavings ?? 0).toLocaleString("tr-TR", { maximumFractionDigits: 0 })}`,
+    },
+  ];
+});
 </script>
 
 <template>
-  <section id="stats" ref="sectionRef" class="py-24" :style="{ background: 'var(--bg-alt)' }">
-    <div class="max-w-[1240px] mx-auto px-6">
+  <section id="stats" ref="sectionRef" class="section" :style="{ background: 'var(--bg-alt)' }">
+    <div class="container-x">
       <div class="flex justify-between items-end flex-wrap gap-5 mb-10">
         <div>
           <span class="eyebrow">{{ t.stats.eyebrow }}</span>
-          <h2 class="font-display font-bold mt-2.5 tracking-[-0.022em]" style="font-size: clamp(28px, 3.6vw, 44px)">
-            {{ t.stats.title }}
-          </h2>
-          <p class="mt-2.5 text-[18px] leading-[1.55] max-w-[560px]" :style="{ color: 'var(--text-muted)' }">
-            {{ t.stats.sub }}
-          </p>
+          <h2 class="h-section mt-4">{{ t.stats.title }}</h2>
+          <p class="lead mt-3 max-w-[560px]">{{ t.stats.sub }}</p>
         </div>
-        <span class="chip"><span class="live-dot" />&nbsp;{{ t.stats.live }} · API</span>
+        <span class="chip"><span class="live-dot" />{{ t.stats.live }} · API</span>
       </div>
-      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard v-for="item in items" :key="item.key" :item="item" :start="inView" />
       </div>
     </div>

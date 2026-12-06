@@ -1,36 +1,35 @@
 <script setup>
 const { t } = useLang();
 
-const iconMap = ["ledger", "categories", "compare", "report", "chart", "shield"];
-const tintMap = [
-  { bg: "var(--primary-50)",   c: "#10B981" },
-  { bg: "var(--secondary-50)", c: "#A855F7" },
-  { bg: "var(--info-50)",      c: "#3B82F6" },
-  { bg: "var(--accent-50)",    c: "#F97316" },
-  { bg: "var(--danger-50)",    c: "#EF4444" },
-  { bg: "var(--bg-muted)",     c: "var(--text)" },
+// t.features.items ile aynı sırada
+const meta = [
+  { i: "wallet", c: "var(--primary)", bg: "var(--primary-50)" },
+  { i: "sliders", c: "var(--warning)", bg: "var(--warning-50)" },
+  { i: "bill", c: "var(--info)", bg: "var(--info-50)" },
+  { i: "target", c: "var(--saving)", bg: "var(--saving-50)" },
+  { i: "repeat", c: "var(--primary)", bg: "var(--primary-50)" },
+  { i: "calendar", c: "var(--info)", bg: "var(--info-50)" },
+  { i: "pie", c: "var(--saving)", bg: "var(--saving-50)" },
+  { i: "bell", c: "var(--warning)", bg: "var(--warning-50)" },
+  { i: "globe", c: "var(--text-muted)", bg: "var(--bg-muted)" },
 ];
 </script>
 
 <template>
-  <section id="features" class="py-24">
-    <div class="max-w-[1240px] mx-auto px-6">
+  <section id="features" class="section" :style="{ background: 'var(--bg-alt)' }">
+    <div class="container-x">
       <div class="text-center max-w-[680px] mx-auto mb-14">
         <span class="eyebrow">{{ t.features.eyebrow }}</span>
-        <h2 class="font-display font-bold mt-2.5 tracking-[-0.022em]" style="font-size: clamp(28px, 3.6vw, 44px)">
-          {{ t.features.title }}
-        </h2>
-        <p class="mt-3 text-[18px] leading-[1.55]" :style="{ color: 'var(--text-muted)' }">{{ t.features.sub }}</p>
+        <h2 class="h-section mt-4">{{ t.features.title }}</h2>
+        <p class="lead mt-4">{{ t.features.sub }}</p>
       </div>
-      <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
-        <div v-for="(f, i) in t.features.items" :key="i"
-          class="rounded-2xl p-7 card-surface transition hover:-translate-y-0.5 hover:shadow-soft">
-          <div class="w-11 h-11 rounded-xl inline-flex items-center justify-center mb-4"
-            :style="{ background: tintMap[i].bg, color: tintMap[i].c }">
-            <AppIcon :name="iconMap[i]" :size="22" />
-          </div>
-          <h3 class="text-[17px] font-display font-semibold tracking-[-0.015em] mb-1.5">{{ f.t }}</h3>
-          <p class="text-[14px] leading-[1.55]" :style="{ color: 'var(--text-muted)' }">{{ f.d }}</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="(f, i) in t.features.items" :key="i" class="card card-hover p-6">
+          <span class="icon-tile mb-4" :style="{ background: meta[i].bg, color: meta[i].c }">
+            <AppIcon :name="meta[i].i" :size="19" />
+          </span>
+          <h3 class="text-[16px] font-semibold tracking-[-0.01em]">{{ f.t }}</h3>
+          <p class="text-[14px] leading-[1.6] muted mt-1.5">{{ f.d }}</p>
         </div>
       </div>
     </div>

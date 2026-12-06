@@ -4,23 +4,24 @@ const { public: { dashboardUrl } } = useRuntimeConfig();
 </script>
 
 <template>
-  <section style="padding: 72px 0">
-    <div class="max-w-[1240px] mx-auto px-6">
-      <div class="relative overflow-hidden rounded-3xl px-12 py-14 text-center text-white"
-        style="background: linear-gradient(135deg, #065F46 0%, #047857 50%, #10B981 100%)">
-        <div class="absolute inset-0 opacity-25" style="
-          background-image:
-            radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25) 0%, transparent 40%),
-            radial-gradient(circle at 80% 80%, rgba(249,115,22,0.4) 0%, transparent 40%)" />
-        <div class="relative">
-          <h2 class="font-display font-bold tracking-[-0.022em] text-white" style="font-size: clamp(28px, 3.6vw, 44px)">
+  <section class="section">
+    <div class="container-x">
+      <div class="relative overflow-hidden rounded-3xl px-6 sm:px-12 py-16 text-center"
+        style="background: #0b0f14; color: #e8ecf1">
+        <div class="absolute inset-0 pointer-events-none" style="
+          background:
+            radial-gradient(600px 300px at 15% 0%, rgba(16,185,129,.28), transparent 70%),
+            radial-gradient(500px 260px at 90% 100%, rgba(79,70,229,.22), transparent 70%)" />
+        <div class="relative max-w-[640px] mx-auto">
+          <h2 class="font-bold tracking-[-0.03em] leading-[1.1] text-white" style="font-size: clamp(28px, 4vw, 44px)">
             {{ t.cta.title }}
           </h2>
-          <p class="mt-3 text-white/85 text-base">{{ t.cta.sub }}</p>
-          <a :href="dashboardUrl" class="btn btn-lg inline-flex mt-7 bg-white font-semibold hover:bg-white/90"
-            style="color: #1F2937">
-            {{ t.cta.btn }} <AppIcon name="arrow" :size="16" />
-          </a>
+          <p class="mt-4 text-[16.5px]" style="color: #a8b3c2">{{ t.cta.sub }}</p>
+          <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <a :href="dashboardUrl" class="btn btn-primary btn-lg">{{ t.cta.btn }} <AppIcon name="arrow" :size="16" /></a>
+            <a :href="dashboardUrl" class="btn btn-lg"
+              style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #e8ecf1">{{ t.cta.secondary }}</a>
+          </div>
         </div>
       </div>
     </div>

@@ -60,11 +60,11 @@ npm run generate  # statik site üret
 │   └── index.vue            # ana sayfa (SSR + SEO meta)
 ├── components/              # UI bileşenleri
 ├── composables/
-│   ├── useI18n.js           # TR/EN dil yönetimi
+│   ├── useLang.js           # TR/EN dil yönetimi
 │   └── useTheme.js          # açık/koyu tema
 ├── lib/
 │   ├── i18n.js              # çeviri metinleri
-│   └── stats.js             # istatistik verisi ← production'da DB ile değiştir
+│   └── stats.js             # API erişilemezse kullanılan yedek istatistik verisi
 ├── server/
 │   ├── api/stats.get.js     # GET /api/stats
 │   └── routes/              # /robots.txt · /sitemap.xml
@@ -92,18 +92,19 @@ NUXT_API_URL=https://api.butceyonet.com/api node .output/server/index.mjs
 
 ### API Entegrasyonu
 
-`server/api/stats.get.js` `NUXT_API_URL/stats` endpoint'ini çağırır. API erişilemezse `lib/stats.js` içindeki mock veriye düşer.
+`server/api/stats.get.js` `NUXT_API_URL/Landing/stats` endpoint'ini çağırır ve yanıtı sayfanın kullandığı biçime çevirir. API erişilemezse `lib/stats.js` içindeki yedek veriye düşer.
 
-API'nizin döndürmesi beklenen format:
+`/api/stats` yanıtı:
 
 ```json
 {
-  "books": 12847,
-  "users": 8432,
-  "tx": 1284621,
-  "volume": 284612000,
-  "income": 156842000,
-  "expense": 127770000
+  "users": 8432, "newUsers": 120,
+  "tx": 1284621, "newTx": 48210,
+  "volume": 284612000, "income": 156842000, "expense": 127770000,
+  "subs": 1520, "newSubs": 40,
+  "goals": 610, "newGoals": 12,
+  "recurring": 2300,
+  "goalSavings": 1830000, "avgGoalSavings": 3000
 }
 ```
 

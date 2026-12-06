@@ -11,8 +11,6 @@ export default defineEventHandler(async (event) => {
     const d = res.data;
     setResponseHeader(event, "Cache-Control", "s-maxage=60, stale-while-revalidate=120");
     return {
-      books:    d.totalNotebooks,
-      newBooks: d.newNotebooksThisMonth,
       users:    d.totalUsers,
       newUsers: d.newUsersThisMonth,
       tx:       d.totalTransactions,

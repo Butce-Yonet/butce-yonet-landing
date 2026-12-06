@@ -1,57 +1,44 @@
 <script setup>
+import { I18N } from "~/lib/i18n";
+import { getStats } from "~/lib/stats";
+
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl;
 const ogImage = `${siteUrl}/og-image.png`;
 
-const { data: stats } = await useFetch("/api/stats", {
-  default: () => ({
-    books:    12,
-    newBooks: 3,
-    users:    5,
-    newUsers: 0,
-    tx:       506,
-    newTx:    208,
-    volume:   9328373.66,
-    income:   5529126.16,
-    expense:  3799247.5,
-    subs:     16,
-    newSubs:  1,
-    goals:    1,
-    newGoals: 0,
-    recurring:   75,
-    goalSavings: 3000,
-    avgGoalSavings: 3000,
-  }),
-});
+const fallback = await getStats();
+const { data: stats } = await useFetch("/api/stats", { default: () => fallback });
+
+const title = "Ücretsiz Gelir Gider ve Bütçe Takip Uygulaması | Bütçe Yönet";
+const description =
+  "Gelir ve giderlerini takip et, kategori bazlı bütçe limitleri koy, abonelik ve faturalarını yönet, birikim hedeflerine ulaş. Akıllı bildirimlerle tamamen ücretsiz.";
+const shortDescription = "Bütçe limitleri, abonelik takibi, birikim hedefleri ve akıllı bildirimler. Ücretsiz başla.";
 
 useSeoMeta({
-  title: "Ücretsiz Gelir Gider Takip Uygulaması | Bütçe Yönet",
-  description:
-    "Gelir gider takibini çoklu defter ve kategori bazlı raporlarla kolaylaştırın. Kişisel ve işletme bütçenizi tek ekranda yönetin. Ücretsiz, KVKK uyumlu.",
-  ogTitle: "Ücretsiz Gelir Gider Takip Uygulaması | Bütçe Yönet",
-  ogDescription: "Çoklu defter, kategori analizi ve profesyonel raporlama. Ücretsiz başlayın.",
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: shortDescription,
   ogType: "website",
   ogUrl: siteUrl,
   ogSiteName: "Bütçe Yönet",
+  ogLocale: "tr_TR",
   ogImage,
   ogImageWidth: "1200",
   ogImageHeight: "630",
-  ogImageAlt: "Bütçe Yönet — Gelir gider takip uygulaması",
+  ogImageAlt: "Bütçe Yönet: gelir gider ve bütçe takip uygulaması",
   twitterCard: "summary_large_image",
-  twitterTitle: "Bütçe Yönet — Finansal netlik, tek ekranda",
-  twitterDescription: "Çoklu defter, kategori analizi ve profesyonel raporlama. Ücretsiz başlayın.",
+  twitterTitle: "Bütçe Yönet: Paranın nereye gittiğini bil, bütçeni yönet",
+  twitterDescription: shortDescription,
   twitterImage: ogImage,
   twitterSite: "@butceyonet",
   robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
 });
 
+const faq = I18N.tr.faq.items;
+
 useHead({
-  link: [
-    { rel: "canonical", href: siteUrl },
-    { rel: "alternate", hreflang: "tr", href: siteUrl },
-    { rel: "alternate", hreflang: "en", href: `${siteUrl}/en` },
-    { rel: "alternate", hreflang: "x-default", href: siteUrl },
-  ],
+  link: [{ rel: "canonical", href: siteUrl }],
   script: [
     {
       type: "application/ld+json",
@@ -63,26 +50,15 @@ useHead({
             "@id": `${siteUrl}/#website`,
             url: siteUrl,
             name: "Bütçe Yönet",
-            description: "Finansal netlik, herkes için.",
-            inLanguage: "tr-TR",
-            potentialAction: {
-              "@type": "SearchAction",
-              target: { "@type": "EntryPoint", urlTemplate: `${siteUrl}/?s={search_term_string}` },
-              "query-input": "required name=search_term_string",
-            },
+            description: shortDescription,
+            inLanguage: ["tr-TR", "en"],
           },
           {
             "@type": "Organization",
             "@id": `${siteUrl}/#organization`,
             name: "Bütçe Yönet",
             url: siteUrl,
-            logo: {
-              "@type": "ImageObject",
-              url: `${siteUrl}/logo.png`,
-              width: 512,
-              height: 512,
-            },
-            sameAs: [],
+            logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png`, width: 512, height: 512 },
           },
           {
             "@type": "SoftwareApplication",
@@ -91,21 +67,19 @@ useHead({
             applicationCategory: "FinanceApplication",
             operatingSystem: "Web",
             url: siteUrl,
-            description: "Gelir ve giderlerinizi çoklu defter, kategori bazlı raporlama ve dönemsel analizlerle yönetin.",
-            featureList: [
-              "Çoklu Defter Yönetimi",
-              "Kategori Bazlı Analiz",
-              "Dönemsel Karşılaştırma",
-              "PDF/Excel Raporları",
-              "KVKK Uyumlu",
-            ],
-            offers: {
-              "@type": "Offer",
-              price: "0",
-              priceCurrency: "TRY",
-              availability: "https://schema.org/InStock",
-            },
+            description,
+            featureList: I18N.tr.features.items.map((f) => f.t),
+            offers: { "@type": "Offer", price: "0", priceCurrency: "TRY", availability: "https://schema.org/InStock" },
             publisher: { "@id": `${siteUrl}/#organization` },
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${siteUrl}/#faq`,
+            mainEntity: faq.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           },
         ],
       }),
@@ -117,12 +91,18 @@ useHead({
 <template>
   <div>
     <AppNavbar />
-    <AppHero />
-    <AppTicker :stats="stats" />
-    <AppStats :stats="stats" />
-    <AppFeatures />
-    <AppPreview />
-    <AppCta />
+    <main>
+      <AppHero />
+      <AppTicker :stats="stats" />
+      <AppHighlights />
+      <AppFeatures />
+      <AppSteps />
+      <AppPreview />
+      <AppRoadmap />
+      <AppStats :stats="stats" />
+      <AppFaq />
+      <AppCta />
+    </main>
     <AppFooter />
   </div>
 </template>
