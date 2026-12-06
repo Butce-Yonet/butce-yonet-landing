@@ -98,7 +98,6 @@ useHead({
       <AppFeatures />
       <AppSteps />
       <AppPreview />
-      <AppRoadmap />
       <AppStats :stats="stats" />
       <AppFaq />
       <AppCta />
