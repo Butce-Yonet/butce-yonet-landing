@@ -9,7 +9,10 @@ const meta = [
   { i: "target", c: "var(--saving)", bg: "var(--saving-50)" },
   { i: "repeat", c: "var(--primary)", bg: "var(--primary-50)" },
   { i: "calendar", c: "var(--info)", bg: "var(--info-50)" },
-  { i: "pie", c: "var(--saving)", bg: "var(--saving-50)" },
+  { i: "gauge", c: "var(--primary)", bg: "var(--primary-50)" },
+  { i: "waterfall", c: "var(--expense)", bg: "var(--danger-50)" },
+  { i: "gift", c: "var(--saving)", bg: "var(--saving-50)" },
+  { i: "pie", c: "var(--info)", bg: "var(--info-50)" },
   { i: "bell", c: "var(--warning)", bg: "var(--warning-50)" },
   { i: "globe", c: "var(--text-muted)", bg: "var(--bg-muted)" },
 ];

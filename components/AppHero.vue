@@ -2,7 +2,7 @@
 const { t } = useLang();
 const { public: { dashboardUrl } } = useRuntimeConfig();
 
-const navIcons = ["pie", "repeat", "sliders", "bill", "target", "calendar"];
+const navIcons = ["pie", "repeat", "sliders", "chart", "bill", "target", "calendar"];
 const barColor = (p) => (p >= 100 ? "var(--expense)" : p >= 80 ? "var(--warning)" : "var(--primary)");
 </script>
 
@@ -133,10 +133,10 @@ const barColor = (p) => (p >= 100 ? "var(--expense)" : p >= 80 ? "var(--warning)
         </div>
 
         <!-- Floating notification -->
-        <div class="hidden lg:flex absolute -left-12 bottom-14 w-[290px] card !rounded-xl p-3.5 gap-3 floaty"
+        <div class="hidden lg:flex absolute -left-12 bottom-5 w-[290px] card !rounded-xl p-3.5 gap-3 floaty"
           style="box-shadow: var(--shadow-lg)">
-          <span class="icon-tile !w-9 !h-9" :style="{ background: 'var(--warning-50)', color: 'var(--warning)' }">
-            <AppIcon name="bell" :size="16" />
+          <span class="icon-tile !w-9 !h-9" :style="{ background: 'var(--primary-50)', color: 'var(--primary)' }">
+            <AppIcon name="gauge" :size="16" />
           </span>
           <div class="min-w-0">
             <div class="text-[13px] font-semibold">{{ t.mock.toast_title }}</div>

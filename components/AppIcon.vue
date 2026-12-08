@@ -100,6 +100,15 @@ defineProps({
     <template v-else-if="name === 'user'">
       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
     </template>
+    <template v-else-if="name === 'gauge'">
+      <path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+    </template>
+    <template v-else-if="name === 'waterfall'">
+      <path d="M3 3v18h18"/><path d="M7 16V8M11 8V5M15 13V8M19 16v-3"/>
+    </template>
+    <template v-else-if="name === 'gift'">
+      <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+    </template>
     <template v-else-if="name === 'lock'">
       <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
     </template>

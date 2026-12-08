@@ -11,8 +11,8 @@ const { data: stats } = await useFetch("/api/stats", { default: () => fallback }
 
 const title = "Ücretsiz Gelir Gider ve Bütçe Takip Uygulaması | Bütçe Yönet";
 const description =
-  "Gelir ve giderlerini takip et, kategori bazlı bütçe limitleri koy, abonelik ve faturalarını yönet, birikim hedeflerine ulaş. Akıllı bildirimlerle tamamen ücretsiz.";
-const shortDescription = "Bütçe limitleri, abonelik takibi, birikim hedefleri ve akıllı bildirimler. Ücretsiz başla.";
+  "Gelir ve giderlerini takip et, bütçe limitleri koy, abonelik ve faturalarını yönet. Aylık finansal sağlık skoru ve harcama fark analiziyle paranın nereye gittiğini anla. Tamamen ücretsiz.";
+const shortDescription = "Finansal sağlık skoru, harcama fark analizi, bütçe limitleri ve akıllı bildirimler. Ücretsiz başla.";
 
 useSeoMeta({
   title,
